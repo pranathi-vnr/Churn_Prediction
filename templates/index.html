@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Retention Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Customer Retention Dashboard</h1>
+    <p>Identify customers who may cancel and take action before they leave.</p>
+  </div>
+  <label>Show
+    <select id="period">
+      <option value="test">Previous month</option>
+      <option value="forecast">Upcoming month</option>
+    </select>
+  </label>
+</header>
+
+<main>
+  <p id="error" class="error" hidden></p>
+  <p id="monthNote" class="monthNote"></p>
+
+  <section class="cards">
+    <div class="card"><span>Total customers</span><strong id="total">–</strong><small>subscribed at the start of the month</small></div>
+    <div class="card atRisk"><span>Customers at risk</span><strong id="high">–</strong><small>high-risk customers</small></div>
+    <div class="card"><span>Customers to contact first</span><strong id="contact">–</strong><small>those most likely to cancel</small></div>
+  </section>
+
+  <section class="panel">
+    <h2>Main reasons customers may leave</h2>
+    <p class="note" id="chartNote"></p>
+    <div id="reasonChart"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Customers to contact first</h2>
+    <p class="notice">Suggested actions are starting points based on simple rules. They are not guaranteed to stop a cancellation.</p>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search customer ID" aria-label="Search customer ID">
+      <select id="risk" aria-label="Risk level">
+        <option value="">All risk levels</option>
+        <option value="High">High risk</option>
+        <option value="Medium">Medium risk</option>
+        <option value="Low">Low risk</option>
+      </select>
+      <select id="scope" aria-label="Which customers">
+        <option value="top">Contact first (top 500)</option>
+        <option value="all">All customers</option>
+      </select>
+      <a id="download" class="button" href="/api/customers.csv">Download CSV</a>
+    </div>
+    <table>
+      <thead><tr>
+        <th>Priority</th><th>Customer ID</th><th>Cancellation risk</th>
+        <th>Why they might leave</th><th>Suggested action</th>
+        <th id="outcomeHead">Subscription cancelled?</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="pager">
+      <span id="count"></span>
+      <button id="prev">Previous page</button>
+      <button id="next">Next page</button>
+    </div>
+  </section>
+
+  <details class="panel">
+    <summary>Model Insights</summary>
+    <p class="note" id="testedOn"></p>
+
+    <h3>Accuracy</h3>
+    <dl class="metrics">
+      <div><dt>Precision</dt><dd id="precision">–</dd><small>of flagged customers, share that cancelled</small></div>
+      <div><dt>Recall</dt><dd id="recall">–</dd><small>of all cancellations, share flagged</small></div>
+      <div><dt>F1-score</dt><dd id="f1">–</dd><small>balance of precision and recall</small></div>
+      <div><dt>ROC-AUC</dt><dd id="auc">–</dd><small>ranking quality (0.5 = random, 1 = perfect)</small></div>
+    </dl>
+
+    <h3>Lift: cancellations found among 500 customers</h3>
+    <div class="bar"><span>Model’s top 500</span><div><i id="barModel"></i></div><b id="valModel"></b></div>
+    <div class="bar"><span>Random 500</span><div><i id="barRandom" class="muted"></i></div><b id="valRandom"></b></div>
+    <p id="liftText"></p>
+    <p class="note" id="samplingNote"></p>
+
+    <h3>Thresholds</h3>
+    <p class="note" id="thresholdNote"></p>
+    <p class="note">The reasons shown for each customer are what raised their score. They are patterns, not proven causes.</p>
+  </details>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
