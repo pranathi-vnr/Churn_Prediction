@@ -45,7 +45,6 @@ Set `PORT=5050` if port 5000 is busy (macOS AirPlay often uses it).
 | `templates/`, `static/` | HTML, CSS, JavaScript |
 | `config.py` | Months, risk cut-offs, sizes |
 
-
 ## Results on the synthetic data (test month Nov 2026)
 
 | Measure | Value |
