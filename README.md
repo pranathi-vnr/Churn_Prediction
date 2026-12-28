@@ -29,7 +29,7 @@ Set `PORT=5050` if port 5000 is busy (macOS AirPlay often uses it).
   points, not proven fixes. Low-risk customers get no action.
 - **Why customers may leave** counts reasons among the 500 to contact first.
 - **Model Insights** (collapsed) holds accuracy, lift and threshold details.
-- 
+![Dashboard](ss/Screenshot 2026-12-28 102543.png)
 
 ## Files
 
