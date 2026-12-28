@@ -29,6 +29,7 @@ Set `PORT=5050` if port 5000 is busy (macOS AirPlay often uses it).
   points, not proven fixes. Low-risk customers get no action.
 - **Why customers may leave** counts reasons among the 500 to contact first.
 - **Model Insights** (collapsed) holds accuracy, lift and threshold details.
+- 
 
 ## Files
 
@@ -44,33 +45,6 @@ Set `PORT=5050` if port 5000 is busy (macOS AirPlay often uses it).
 | `templates/`, `static/` | HTML, CSS, JavaScript |
 | `config.py` | Months, risk cut-offs, sizes |
 
-## Method
-
-**Prediction.** For month M, each customer subscribed on the 1st of M is scored.
-The label is whether they cancel during M.
-
-**No leakage.** Features use only records dated before the 1st of M, over the
-previous 4 and 12 weeks. A complaint resolved later still counts as unresolved.
-`cancel_date` is used only for the label and to drop customers already gone.
-A test deletes all later activity and checks the features do not change.
-
-**Time split.**
-
-| Step | Months |
-|---|---|
-| Choose the decision threshold | fit Dec 2025 - Sep 2026, check Oct 2026 |
-| Final training | Dec 2025 - Oct 2026 |
-| Test (never used for fitting) | Nov 2026 |
-| Forecast | Dec 2026 (no outcomes) |
-
-**Risk levels.** High is probability >= 35%, Medium >= 14%, Low below that
-(5x and 2x the average churn rate). The precision/recall threshold is separate:
-it is the one that gave the best F1 in October.
-
-**Reasons.** Each tree split changes the predicted probability; the change is
-credited to that feature. Contributions plus the base rate equal the prediction.
-The text quotes the largest risk-raising ones where the customer is worse than
-typical. They explain the model's score, not the true cause of leaving.
 
 ## Results on the synthetic data (test month Nov 2026)
 
